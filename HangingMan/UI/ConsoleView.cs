@@ -62,8 +62,8 @@ namespace HangingMan.UI
                 Console.WriteLine(
                     $"The character is not in the word! Try again, you have still {game.TriesLeft}.");
                 Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine(HangmanArt.Stages[game.WrongTriedCharactersCount - 1]);
             }
+            Console.WriteLine(HangmanArt.Stages[game.WrongTriedCharactersCount - 1]);
         }
 
         // Imprime la palabra con las letras adivinadas visibles y el resto oculto con "_".
