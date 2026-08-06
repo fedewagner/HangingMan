@@ -3,51 +3,51 @@
 
 <PageTitle>Hangman</PageTitle>
 
-<h1>Hangman</h1>
+<div class="game-card">
+    <h1>Hangman</h1>
 
-<pre class="hangman-art">@HangmanArt.Stages[Math.Min(_game.WrongTriedCharactersCount, HangmanArt.Stages.Count - 1)]</pre>
+    <HangmanFigure WrongGuesses="_game.WrongTriedCharactersCount" MaxWrongGuesses="_game.MaxTries" />
 
-<p class="word">@_game.GetMaskedWord()</p>
+    <p class="word">@_game.GetMaskedWord()</p>
 
-@if (!_game.IsOver)
-{
-    <p>Tries left: @_game.TriesLeft</p>
-
-    <div class="alphabet">
-        @foreach (char letter in Alphabet.LowercaseLetters)
-        {
-            <button class="letter-button"
-                    disabled="@_game.IsAlreadyTried(letter)"
-                    @onclick="() => Guess(letter)">
-                @letter
-            </button>
-        }
-    </div>
-
-    @if (_message is not null)
+    @if (!_game.IsOver)
     {
+        <p class="tries-left">Tries left: @_game.TriesLeft</p>
+
+        <div class="alphabet">
+            @foreach (char letter in Alphabet.LowercaseLetters)
+            {
+                <button class="letter-button @GuessedClass(letter)"
+                        disabled="@_game.IsAlreadyTried(letter)"
+                        @onclick="() => Guess(letter)">
+                    @letter
+                </button>
+            }
+        </div>
+
         <p class="message @_messageCssClass">@_message</p>
-    }
-}
-else
-{
-    @if (_game.IsWon)
-    {
-        <p class="message success">You won 100$ guessing the word '@_game.WordToGuess'!</p>
     }
     else
     {
-        <p class="message failure">I'm afraid you haven't guessed the word! The word was: '@_game.WordToGuess'.</p>
-    }
+        @if (_game.IsWon)
+        {
+            <p class="message success">You won 100$ guessing the word '@_game.WordToGuess'!</p>
+        }
+        else
+        {
+            <p class="message failure">I'm afraid you haven't guessed the word! The word was: '@_game.WordToGuess'.</p>
+        }
 
-    <button class="letter-button" @onclick="StartNewGame">Play again</button>
-}
+        <button class="letter-button play-again" @onclick="StartNewGame">Play again</button>
+    }
+</div>
 
 @code {
     private const int MaxTriedCharacters = 5;
 
     private HangmanGame _game = new(MaxTriedCharacters);
-    private string? _message;
+    private readonly Dictionary<char, bool> _guessedLetters = new();
+    private string _message = string.Empty;
     private string _messageCssClass = string.Empty;
 
     private void Guess(char letter)
@@ -58,14 +58,24 @@ else
         {
             GuessResult.Correct => ($"'{letter}' is in the word!", "success"),
             GuessResult.Incorrect => ($"'{letter}' is not in the word.", "failure"),
-            _ => (null, string.Empty)
+            _ => (string.Empty, string.Empty)
         };
+
+        if (result != GuessResult.AlreadyTried)
+        {
+            _guessedLetters[letter] = result == GuessResult.Correct;
+        }
     }
+
+    private string GuessedClass(char letter) => _guessedLetters.TryGetValue(letter, out bool wasCorrect)
+        ? wasCorrect ? "correct" : "incorrect"
+        : string.Empty;
 
     private void StartNewGame()
     {
         _game = new HangmanGame(MaxTriedCharacters);
-        _message = null;
+        _guessedLetters.Clear();
+        _message = string.Empty;
         _messageCssClass = string.Empty;
     }
 }
