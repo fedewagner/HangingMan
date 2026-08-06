@@ -1,4 +1,4 @@
-using HangingMan.Logic;
+using HangingMan.Core.Logic;
 using HangingMan.UI;
 
 namespace HangingMan

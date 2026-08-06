@@ -1,7 +1,7 @@
-namespace HangingMan.Data
+namespace HangingMan.Core.Data
 {
     // Caracteres válidos que el jugador puede ingresar como intento.
-    internal static class Alphabet
+    public static class Alphabet
     {
         public static readonly List<char> LowercaseLetters = new List<char>
         {

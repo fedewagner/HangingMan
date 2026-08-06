@@ -1,7 +1,7 @@
-namespace HangingMan.Data
+namespace HangingMan.Core.Data
 {
     // Repositorio de datos: lista fija de palabras candidatas para el juego.
-    internal static class WordRepository
+    public static class WordRepository
     {
         public static readonly List<string> Words = new List<string>()
         {
