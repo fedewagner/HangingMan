@@ -1,5 +1,5 @@
-using HangingMan.Data;
-using HangingMan.Logic;
+using HangingMan.Core.Data;
+using HangingMan.Core.Logic;
 
 namespace HangingMan.UI
 {

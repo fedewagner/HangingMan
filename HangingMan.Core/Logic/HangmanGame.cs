@@ -1,9 +1,9 @@
-using HangingMan.Data;
+using HangingMan.Core.Data;
 
-namespace HangingMan.Logic
+namespace HangingMan.Core.Logic
 {
     // Contiene el estado y las reglas del juego (sin ninguna dependencia de consola/UI).
-    internal class HangmanGame
+    public class HangmanGame
     {
         private const int MinForRandomFunction = 0;
 

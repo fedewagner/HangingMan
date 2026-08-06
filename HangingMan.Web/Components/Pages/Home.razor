@@ -1,0 +1,71 @@
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Hangman</PageTitle>
+
+<h1>Hangman</h1>
+
+<pre class="hangman-art">@HangmanArt.Stages[Math.Min(_game.WrongTriedCharactersCount, HangmanArt.Stages.Count - 1)]</pre>
+
+<p class="word">@_game.GetMaskedWord()</p>
+
+@if (!_game.IsOver)
+{
+    <p>Tries left: @_game.TriesLeft</p>
+
+    <div class="alphabet">
+        @foreach (char letter in Alphabet.LowercaseLetters)
+        {
+            <button class="letter-button"
+                    disabled="@_game.IsAlreadyTried(letter)"
+                    @onclick="() => Guess(letter)">
+                @letter
+            </button>
+        }
+    </div>
+
+    @if (_message is not null)
+    {
+        <p class="message @_messageCssClass">@_message</p>
+    }
+}
+else
+{
+    @if (_game.IsWon)
+    {
+        <p class="message success">You won 100$ guessing the word '@_game.WordToGuess'!</p>
+    }
+    else
+    {
+        <p class="message failure">I'm afraid you haven't guessed the word! The word was: '@_game.WordToGuess'.</p>
+    }
+
+    <button class="letter-button" @onclick="StartNewGame">Play again</button>
+}
+
+@code {
+    private const int MaxTriedCharacters = 5;
+
+    private HangmanGame _game = new(MaxTriedCharacters);
+    private string? _message;
+    private string _messageCssClass = string.Empty;
+
+    private void Guess(char letter)
+    {
+        var result = _game.Guess(letter);
+
+        (_message, _messageCssClass) = result switch
+        {
+            GuessResult.Correct => ($"'{letter}' is in the word!", "success"),
+            GuessResult.Incorrect => ($"'{letter}' is not in the word.", "failure"),
+            _ => (null, string.Empty)
+        };
+    }
+
+    private void StartNewGame()
+    {
+        _game = new HangmanGame(MaxTriedCharacters);
+        _message = null;
+        _messageCssClass = string.Empty;
+    }
+}

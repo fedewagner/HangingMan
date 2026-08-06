@@ -1,7 +1,7 @@
-namespace HangingMan.Logic
+namespace HangingMan.Core.Logic
 {
     // Posibles resultados al procesar el intento de un caracter.
-    internal enum GuessResult
+    public enum GuessResult
     {
         AlreadyTried,   // el caracter ya había sido probado antes
         Correct,        // el caracter está en la palabra
