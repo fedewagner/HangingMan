@@ -5,7 +5,7 @@
 
 <h1>Hangman</h1>
 
-<pre class="hangman-art">@HangmanArt.Stages[_game.WrongTriedCharactersCount]</pre>
+<pre class="hangman-art">@HangmanArt.Stages[Math.Min(_game.WrongTriedCharactersCount, HangmanArt.Stages.Count - 1)]</pre>
 
 <p class="word">@_game.GetMaskedWord()</p>
 
